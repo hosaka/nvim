@@ -124,6 +124,7 @@ mapl("en", [[<cmd>lua MiniNotify.show_history()<cr>]], { desc = "Notifications" 
 mapl("ef", [[<cmd>lua MiniFiles.open(vim.api.nvim_buf_get_name(0))<cr>]], { desc = "File directory" })
 mapl("eq", explore_quickfix, { desc = "Quickfix" })
 mapl("eQ", explore_locations, { desc = "Locations" })
+mapl("eu", [[<cmd>Undotree<cr>]], { desc = "Undo tree" })
 
 -- f is for find
 map(",", [[<cmd>Pick buf_lines_current<cr>]], { mode = { "n", "x" }, desc = "Buffer lines", nowait = true })

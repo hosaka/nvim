@@ -201,6 +201,10 @@ later(function()
   source("config/overseer.lua")
 end)
 
+later(function()
+  vim.cmd([[packadd nvim.undotree]])
+end)
+
 -- conditional config ----------------------------------------------------------
 
 on_filetype("markdown", function()
