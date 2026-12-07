@@ -14,8 +14,9 @@ now(function()
     },
     mappings = {
       basic = true,
-      -- C-hjkl to focus, C-arrows to resize
       windows = true,
+      move_with_alt = false,
+      search = true,
       option_toggle_prefix = "",
     },
     autocommands = {
@@ -322,9 +323,6 @@ later(function()
     },
   })
   vim.keymap.set({ "n" }, [[<Esc>]], [[:nohlsearch<cr>]], { desc = "Cancel hlsearch", silent = true })
-  for _, key in ipairs({ "n", "N", "*", "%" }) do
-    vim.keymap.set("n", key, key .. "zv<cmd>lua MiniMap.refresh({}, { lines = false, scrollbar = false })<cr>")
-  end
 end)
 
 later(function()
