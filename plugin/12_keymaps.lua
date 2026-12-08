@@ -8,6 +8,14 @@ local mapl = Hosaka.keymap.mapl
 map("]p", [[<cmd>exe 'iput ' . v:register<cr>]], { mode = { "n", "x" }, desc = "Paste below", silent = true })
 map("[p", [[<cmd>exe 'iput!' . v:register<cr>]], { mode = { "n", "x" }, desc = "Paste above", silent = true })
 
+-- make sure that the text is shown as much possible when navigating to line edges
+map("^", function()
+  vim.cmd("normal! 0^")
+end, { mode = { "n", "x" }, desc = "Start of line (show line start)" })
+map("$", function()
+  vim.cmd("normal! " .. vim.v.count1 .. "$ze")
+end, { mode = { "n", "x" }, desc = "End of line (show max text)" })
+
 -- search highlight
 map([[\h]], [[:let v:hlsearch = 1 - v:hlsearch<cr>]], { desc = "Toggle hlsearch", silent = true })
 map([[<Esc>]], [[<cmd>nohlsearch<cr><esc>]], { mode = { "i", "n" }, desc = "Cancel hlsearch", silent = true })
