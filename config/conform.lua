@@ -29,7 +29,6 @@ require("conform").setup({
     markdown = { "injected" },
     python = { "ruff_fix", "ruff_format", "ruff_organize_imports" },
     json = { "jq" },
-    kdl = { "kdlfmt" },
   },
   -- custom formatters
   formatters = {
