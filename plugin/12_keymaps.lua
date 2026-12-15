@@ -221,9 +221,48 @@ option("bg", { name = "'background'", on = "dark", off = "light" }):mapl("ob")
 mapl("oz", [[<cmd>lua MiniMisc.zoom()<cr>]], { desc = "Toggle zoom" })
 
 -- p is for plugin
-mapl("pu", [[<cmd>lua vim.pack.update()<cr>]], { desc = "Update" })
-mapl("pl", [[<cmd>lua vim.pack.update(nil, { offline = true })<cr>]], { desc = "List" })
-mapl("pd", [[<cmd>lua vim.ui.input({ prompt = "Delete plugin"}, vim.pack.del)<cr>]], { desc = "Delete" })
+-- deletes the current plugin, or all marked plugins (<C-x> to mark)
+local pack_delete = function()
+  local minipick = require("mini.pick")
+
+  local delete = function(items)
+    local names = vim.tbl_map(function(item)
+      return item.name
+    end, items)
+    -- note: plugins still added in the config are installed again on their next `vim.pack.add()`
+    if #names > 0 and vim.fn.confirm("Delete " .. table.concat(names, ", ") .. "?", "&Yes\n&No", 2) == 1 then
+      vim.pack.del(names, { force = true })
+    end
+  end
+
+  minipick.start({
+    source = {
+      name = "Delete plugin",
+      items = vim.tbl_map(function(plugin)
+        -- not loaded: removed from the config, or not loaded yet (e.g. filetype specific)
+        local text = plugin.spec.name .. (plugin.active and "" or " (not loaded)")
+        return { text = text, name = plugin.spec.name, path = plugin.path }
+      end, vim.pack.get(nil, { info = false })),
+      choose = function(item)
+        local marked = minipick.get_picker_matches().marked
+        local items = #marked > 0 and marked or { item }
+        -- confirm after the picker is closed
+        vim.schedule(function()
+          delete(items)
+        end)
+      end,
+      choose_marked = function(marked)
+        vim.schedule(function()
+          delete(marked)
+        end)
+      end,
+    },
+  })
+end
+
+mapl("pu", [[<cmd>packupdate<cr>]], { desc = "Update" })
+mapl("pl", [[<cmd>packupdate ++offline<cr>]], { desc = "List" })
+mapl("pd", pack_delete, { desc = "Delete" })
 
 -- q is for quit
 mapl("qq", [[<cmd>quitall<cr>]], { desc = "Quit all" })
@@ -231,13 +270,8 @@ mapl("qQ", [[<cmd>quitall!<cr>]], { desc = "Quit all!" })
 mapl("qs", [[<cmd>suspend<cr>]], { desc = "Suspend" })
 
 -- r is for run
--- also see `config/nvim-lspconfig.lua`
-mapl("rc", function()
-  local config_path = vim.fn.stdpath("config") .. "/init.lua"
-  if vim.loop.fs_stat(config_path) then
-    vim.cmd("source" .. config_path)
-  end
-end, { desc = "Config reload" })
+-- restarts Nvim and restores the session, see `sessionoptions` for what is restored
+mapl("rs", [[<cmd>restart<cr>]], { desc = "Restart" })
 mapl("rr", [[<cmd>OverseerRun<cr>]], { desc = "Run" })
 mapl("rt", [[<cmd>OverseerToggle<cr>]], { desc = "Toggle" })
 
