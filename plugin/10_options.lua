@@ -137,19 +137,14 @@ o.spelllang = "en" -- Define spelling dictionaries
 o.spelloptions = concat({ "camel", "noplainbuffer" }) -- Treat parts of calemCase words as separate words, only for buffers with syntax
 
 -- Folding
+-- treesitter by default, replaced with LSP folding on attach, see `config/nvim-lspconfig.lua`
 o.foldcolumn = "0" -- No need to see the fold column
 o.foldenable = true -- Enable folding
 o.foldlevel = 99 -- Higher fold level
 o.foldlevelstart = 99 -- Higher fold level
-o.foldmethod = "indent" -- Set indent folding method
-
-if vim.treesitter.foldexpr then
-  o.foldmethod = "expr" -- Set expr folding methond
-  o.foldexpr = "v:lua.vim.treesitter.foldexpr()" -- Use tresitter as folding expr
-end
-if vim.treesitter.foldtext then
-  o.foldtext = "v:lua.vim.treesitter.foldtext()"
-end
+o.foldmethod = "expr" -- Set expr folding method
+o.foldexpr = "v:lua.vim.treesitter.foldexpr()" -- Use treesitter as folding expr
+o.foldtext = "" -- Show the first folded line with its highlighting
 
 -- Diagnostics (delayed to avoid sourcing `vim.diagnostic` on startup)
 Config.later(function()
