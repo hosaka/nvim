@@ -246,11 +246,7 @@ later(function()
 end)
 
 later(function()
-  require("mini.diff").setup({
-    view = {
-      style = "sign",
-    },
-  })
+  source("config/mini.diff.lua")
 end)
 
 later(function()

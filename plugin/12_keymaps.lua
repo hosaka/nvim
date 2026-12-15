@@ -200,15 +200,13 @@ mapl("fS", [[<cmd>Pick lsp scope="document_symbol_live"<cr>]], { desc = "Symbol 
 local git_log_cmd = [[Git log --pretty=format:\%h\ \%as\ |\ \%s --topo-order]]
 mapl("gg", [[<cmd>lua Hosaka.toggle_lazygit()<cr>]], { desc = "Lazygit" })
 mapl("gd", [[<cmd>DiffviewOpen<cr>]], { desc = "Diffview" })
--- mapl("ga", [[<cmd>Git diff --cached<cr>]], { desc = "Added diff" })
--- mapl("gA", [[<cmd>Git diff --cached -- %<cr>]], { desc = "Added diff buffer" })
--- mapl("gd", [[<cmd>Git diff<cr>]], { desc = "Diff" })
--- mapl("gD", [[<cmd>Git diff -- %<cr>]], { desc = "Diff buffer" })
 mapl("gl", "<cmd>" .. git_log_cmd .. "<cr>", { desc = "Log" })
 mapl("gL", "<cmd>" .. git_log_cmd .. " --follow -- %<cr>", { desc = "Log buffer" })
 mapl("gc", [[<cmd>Git commit<cr>]], { desc = "Commit" })
 mapl("gC", [[<cmd>Git commit --amend<cr>]], { desc = "Commit amend" })
 mapl("go", [[<cmd>lua MiniDiff.toggle_overlay()<cr>]], { desc = "Overlay diff" })
+-- also see `config/mini.diff.lua`
+mapl("gD", [[<cmd>lua Hosaka.diff_split()<cr>]], { desc = "Diff buffer (split)" })
 mapl("gs", [[<cmd>lua MiniGit.show_at_cursor()<cr>]], { desc = "Show at cursor" })
 mapl("gs", [[<cmd>lua MiniGit.show_at_cursor()<cr>]], { mode = "x", desc = "Show at selection" })
 mapl("gQ", function()
