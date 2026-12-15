@@ -88,6 +88,12 @@ mapl("bo", [[<cmd>%bdelete|edit#<cr>]], { desc = "Close others" })
 -- also see `config/nvim-lspconfig.lua` for LSP and language specific keymaps
 mapl("cl", [[<cmd>lua require("quicker").toggle({ loclist=true })<cr>]], { desc = "Toggle loclist" })
 mapl("cq", [[<cmd>lua require("quicker").toggle()<cr>]], { desc = "Toggle quickfix" })
+mapl("cd", [[<cmd>lua vim.diagnostic.open_float()<cr>]], { desc = "Diagnostic popup" })
+mapl("cD", function()
+  vim.diagnostic.setqflist()
+  -- expand source lines in quickfix items
+  require("quicker").refresh()
+end, { desc = "Diagnostic quickfix" })
 
 -- d is for debug
 -- also see `config/dap.lua` for DAP specific keymaps
@@ -240,6 +246,16 @@ option("spell", { name = "'spell'" }):mapl("os")
 option("wrap", { name = "'wrap'" }):mapl("ow")
 option("bg", { name = "'background'", on = "dark", off = "light" }):mapl("ob")
 mapl("oz", [[<cmd>lua MiniMisc.zoom()<cr>]], { desc = "Toggle zoom" })
+Hosaka.toggle({
+  name = "line diagnostics",
+  -- switches between built-in diagnostic virtual text and virtual lines
+  get = function()
+    return not vim.diagnostic.config().virtual_lines
+  end,
+  set = function(state)
+    vim.diagnostic.config({ virtual_text = state, virtual_lines = not state })
+  end,
+}):mapl("od")
 
 -- p is for plugin
 -- deletes the current plugin, or all marked plugins (<C-x> to mark)
