@@ -255,6 +255,7 @@ end)
 
 later(function()
   source("config/mini.files.lua")
+  source("config/mini.files-image.lua")
 end)
 
 later(function()
