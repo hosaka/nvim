@@ -2,23 +2,20 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+-- note: list and map options take tables, "expr" and "func" options take Lua functions
 local o, opt = vim.o, vim.opt
-
-local function concat(tbl)
-  return table.concat(tbl, ",")
-end
 
 -- General
 o.autowrite = true -- Enable auto write
 o.backup = false -- Don't store backups
 o.confirm = true -- Confirm to save changes before exiting modified buffer
 o.mouse = "a" -- Enable mouse for all available modes
-o.sessionoptions = concat({ "buffers", "curdir", "tabpages", "winsize", "help", "globals", "skiprtp", "folds" }) -- Defines what needs to be saved in a session
+o.sessionoptions = { "buffers", "curdir", "tabpages", "winsize", "help", "globals", "skiprtp", "folds" } -- Defines what needs to be saved in a session
 o.shada = "'100,<50,s10,:1000,/100,@100,h" -- Limit stored shared data
 o.switchbuf = "usetab" -- Use already opened buffers when switching (go-to-definition for example)
 o.undofile = true -- Enable persistent undo
-o.wildmode = "noselect,full" -- Command-line completion mode, do not preselect matches
-o.wildoptions = "pum,fuzzy" -- Command-line completion, enable fuzzy matching
+o.wildmode = { "noselect", "full" } -- Command-line completion mode, do not preselect matches
+o.wildoptions = { "pum", "fuzzy" } -- Command-line completion, enable fuzzy matching
 o.writebackup = false -- Don't store backups while overwriting the file
 
 -- Appearance
@@ -27,7 +24,7 @@ o.breakindentopt = "list:-1" -- Add padding for lists (if 'wrap' is set)
 o.colorcolumn = "+1" -- Draw column on the right of maximum width
 o.conceallevel = 2 -- Hide * markup for bold and italic, but not markers with substitutions
 o.cursorline = true -- Enable highlighting of the current line
-o.cursorlineopt = concat({ "screenline", "number" }) -- Show cursor line per screen line
+o.cursorlineopt = { "screenline", "number" } -- Show cursor line per screen line
 o.laststatus = 3 -- Always show statusline in the last window only
 o.linebreak = true -- Wrap long lines at 'breakat' if 'wrap' is set
 o.list = true -- Show whitespaces and helper symbols
@@ -54,18 +51,9 @@ o.winborder = "rounded" -- Use rounded border by default
 o.winminwidth = 5 -- Minimum window width
 o.wrap = false -- Disable line wrap
 
-o.fillchars = concat({
-  "eob: ",
-  "fold:╌",
-  "horiz:═",
-  "horizdown:╦",
-  "horizup:╩",
-  "vert:║",
-  "verthoriz:╬",
-  "vertleft:╣",
-  "vertright:╠",
-}) -- Special UI symbols
-o.listchars = concat({ "extends:…", "nbsp:␣", "precedes:…", "tab:> " }) -- Special text symbols
+-- Special UI symbols, window border symbols are set by mini.basics to match 'winborder'
+o.fillchars = { eob = " ", fold = "╌" }
+o.listchars = { extends = "…", nbsp = "␣", precedes = "…", tab = "> " } -- Special text symbols
 
 -- Enable experimental UI grid
 require("vim._core.ui2").enable({ enable = true })
@@ -74,7 +62,7 @@ vim.g.markdown_recommended_style = 0 -- Fix markdown indentation settings
 
 -- Editing
 o.autoindent = true -- Use auto indent
-o.completeopt = concat({ "menuone", "noinsert", "noselect", "fuzzy" }) -- Customize completions
+o.completeopt = { "menuone", "noinsert", "noselect", "fuzzy" } -- Customize completions
 o.completetimeout = 100 -- Auto completion timeout
 o.expandtab = true -- Use spaces instead of tabs
 o.formatoptions = "rnqjl1" -- Improve comment editing
@@ -131,7 +119,7 @@ opt.complete:append("kspell") -- Add spellcheck options for autocomplete
 opt.complete:remove("t") -- Don't use tags for completion
 o.dictionary = vim.fn.stdpath("config") .. "/misc/dict/english.txt"
 o.spelllang = "en" -- Define spelling dictionaries
-o.spelloptions = concat({ "camel", "noplainbuffer" }) -- Treat parts of calemCase words as separate words, only for buffers with syntax
+o.spelloptions = { "camel", "noplainbuffer" } -- Treat parts of calemCase words as separate words, only for buffers with syntax
 
 -- Folding
 -- treesitter by default, replaced with LSP folding on attach, see `config/nvim-lspconfig.lua`
@@ -140,7 +128,7 @@ o.foldenable = true -- Enable folding
 o.foldlevel = 99 -- Higher fold level
 o.foldlevelstart = 99 -- Higher fold level
 o.foldmethod = "expr" -- Set expr folding method
-o.foldexpr = "v:lua.vim.treesitter.foldexpr()" -- Use treesitter as folding expr
+o.foldexpr = vim.treesitter.foldexpr -- Use treesitter as folding expr
 o.foldtext = "" -- Show the first folded line with its highlighting
 
 -- Diagnostics (delayed to avoid sourcing `vim.diagnostic` on startup)

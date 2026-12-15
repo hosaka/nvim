@@ -122,14 +122,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
 
     -- use mini.completion
-    -- vim.bo[buffer].omnifunc = "v:lua.MiniCompletion.completefunc_lsp"
+    -- vim.bo[buffer].omnifunc = MiniCompletion.completefunc_lsp
 
     -- use folding if available
     if client:supports_method("textDocument/foldingRange") then
       local win = vim.api.nvim_get_current_win()
-      vim.wo[win][0].foldexpr = "v:lua.vim.lsp.foldexpr()"
+      vim.wo[win][0].foldexpr = vim.lsp.foldexpr
       -- shows server provided `collapsedText` or the first folded line
-      vim.wo[win][0].foldtext = "v:lua.vim.lsp.foldtext()"
+      vim.wo[win][0].foldtext = vim.lsp.foldtext
     end
 
     -- create keybindings

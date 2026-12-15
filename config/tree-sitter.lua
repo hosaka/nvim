@@ -39,7 +39,7 @@ local function start(buffer, lang)
     return
   end
   if vim.list_contains(ts.get_installed("parsers"), lang) then
-    vim.bo[buffer].indentexpr = "v:lua.require('nvim-treesitter').indentexpr()"
+    vim.bo[buffer].indentexpr = ts.indentexpr
   end
 end
 

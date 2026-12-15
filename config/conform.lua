@@ -3,7 +3,7 @@
 -- vim.b[buffer].autoformat_disable = true
 
 -- use conform as formatexpr, which allows formatting with `gq` operator
-vim.o.formatexpr = "v:lua.require('conform').formatexpr()"
+vim.o.formatexpr = require("conform").formatexpr
 
 require("conform").setup({
   format_on_save = function(buffer)
