@@ -91,12 +91,33 @@ mapl("cq", [[<cmd>lua require("quicker").toggle()<cr>]], { desc = "Toggle quickf
 
 -- d is for debug
 -- also see `config/dap.lua` for DAP specific keymaps
+-- asks for the program arguments, prefilled with the ones from the chosen configuration
+local dap_run_with_args = function()
+  local dap = require("dap")
+  dap.continue({
+    before = function(config)
+      local args = config.args
+      local default = type(args) == "table" and table.concat(args, " ") or type(args) == "string" and args or ""
+      config = vim.deepcopy(config)
+      -- nvim-dap waits for a coroutine to pass back the value, `dap.ABORT` cancels the run
+      config.args = function()
+        return coroutine.create(function(dap_co)
+          vim.ui.input({ prompt = "Run with args: ", default = default }, function(input)
+            coroutine.resume(dap_co, input == nil and dap.ABORT or require("dap.utils").splitstr(input))
+          end)
+        end)
+      end
+      return config
+    end,
+  })
+end
+
 mapl("db", [[<cmd>lua require("dap").toggle_breakpoint()<cr>]], { desc = "Toggle breakpoint" })
 mapl("dB", [[<cmd>lua require("dap").clear_breakpoints()<cr>]], { desc = "Clear breakpoints" })
 mapl("dr", [[<cmd>lua require("dap").continue()<cr>]], { desc = "Run" })
 mapl("dR", [[<cmd>lua require("dap").restart()<cr>]], { desc = "Restart" })
 mapl("dl", [[<cmd>lua require("dap").run_last()<cr>]], { desc = "Run last" })
-mapl("da", [[<cmd>lua require("dap").continue()<cr>]], { desc = "Run with args" })
+mapl("da", dap_run_with_args, { desc = "Run with args" })
 mapl("dc", [[<cmd>lua require("dap").run_to_cursor()<cr>]], { desc = "Continue to cursor" })
 mapl("di", [[<cmd>lua require("dap").step_into()<cr>]], { desc = "Step into" })
 mapl("do", [[<cmd>lua require("dap").step_out()<cr>]], { desc = "Step out" })
