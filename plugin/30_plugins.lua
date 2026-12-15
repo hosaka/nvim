@@ -118,11 +118,6 @@ end)
 
 -- delayed config --------------------------------------------------------------
 later(function()
-  add({ gh("stevearc/dressing.nvim") })
-  source("config/dressing.lua")
-end)
-
-later(function()
   add({
     gh("mfussenegger/nvim-dap"),
     gh("rcarriga/nvim-dap-ui"),
@@ -153,13 +148,6 @@ later(function()
 end)
 
 later(function()
-  add({ "https://git.sr.ht/~whynothugo/lsp_lines.nvim" })
-  require("lsp_lines").setup()
-  -- disabled by default, see `nvim-lspconfig.lua` for keymaps
-  vim.diagnostic.config({ virtual_lines = false })
-end)
-
-later(function()
   add({ gh("sindrets/diffview.nvim") })
   source("config/diffview.lua")
 end)
@@ -182,14 +170,6 @@ end)
 later(function()
   add({ gh("lukas-reineke/indent-blankline.nvim") })
   source("config/indent-blankline.lua")
-end)
-
-later(function()
-  add({
-    gh("kevinhwang91/nvim-ufo"),
-    gh("kevinhwang91/promise-async"),
-  })
-  source("config/nvim-ufo.lua")
 end)
 
 later(function()

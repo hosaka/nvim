@@ -1,12 +1,4 @@
 return {
-  capabilities = {
-    textDocument = {
-      foldingRange = {
-        dynamicRegistration = false,
-        lineFoldingOnly = true,
-      },
-    },
-  },
   settings = {
     json = {
       format = { enable = true },

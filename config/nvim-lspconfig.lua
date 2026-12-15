@@ -114,7 +114,7 @@ local bindings = {
       lhs = "od",
       name = "line diagnostics",
       get = function()
-        -- note: assuming using lsp_lines plugin
+        -- switches between built-in diagnostic virtual text and virtual lines
         return function()
           return not vim.diagnostic.config().virtual_lines
         end
@@ -163,6 +163,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
     if client:supports_method("textDocument/foldingRange") then
       local win = vim.api.nvim_get_current_win()
       vim.wo[win][0].foldexpr = "v:lua.vim.lsp.foldexpr()"
+      -- shows server provided `collapsedText` or the first folded line
+      vim.wo[win][0].foldtext = "v:lua.vim.lsp.foldtext()"
     end
 
     -- create keybindings
