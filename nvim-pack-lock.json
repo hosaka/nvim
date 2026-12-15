@@ -1,7 +1,7 @@
 {
   "plugins": {
     "SchemaStore.nvim": {
-      "rev": "29a31ff8c72c34590cac43af55e954cd9c19d830",
+      "rev": "064cb654c6b7557de0a93f0c9a19a73ec6c0c97d",
       "src": "https://github.com/b0o/SchemaStore.nvim"
     },
     "blink.cmp": {
@@ -14,7 +14,7 @@
       "src": "https://github.com/xzbdmw/colorful-menu.nvim"
     },
     "conform.nvim": {
-      "rev": "3b3a6a296e1bb25ae31d7f41db53be7913a3ed82",
+      "rev": "d016443b1275c990cb7b278777e1129ee403191f",
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "diffview.nvim": {
@@ -46,15 +46,15 @@
       "src": "https://git.sr.ht/~whynothugo/lsp_lines.nvim"
     },
     "mini.nvim": {
-      "rev": "98b42cdb64ca6ab36ec4f5a623f983a9fd579a96",
+      "rev": "5de9ae29a88d8ef668b70752aefa31af37dbc281",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "nvim-bqf": {
-      "rev": "7e04e5abf4312b767afb876522ab85622beaa0f8",
+      "rev": "fe83fafb9ed0d2144285aa2586a2674ec340aef9",
       "src": "https://github.com/kevinhwang91/nvim-bqf"
     },
     "nvim-dap": {
-      "rev": "cfa2d58f4537aca6ca83e2de1a0d9f1491121264",
+      "rev": "844fb68fb8716fb85e68e133668f4f195ac7aa5f",
       "src": "https://github.com/mfussenegger/nvim-dap"
     },
     "nvim-dap-ui": {
@@ -62,11 +62,11 @@
       "src": "https://github.com/rcarriga/nvim-dap-ui"
     },
     "nvim-lint": {
-      "rev": "6bf29b9dbdad60b38b489b23309c22ba6d4c915a",
+      "rev": "232133d6aac0863e839abd81260c37da4c03f051",
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "nvim-lspconfig": {
-      "rev": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731",
+      "rev": "e9e80b9682822afeadcc25d4aa44b574bddcf975",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-nio": {
@@ -74,7 +74,7 @@
       "src": "https://github.com/nvim-neotest/nvim-nio"
     },
     "nvim-treesitter": {
-      "rev": "5cd21b87616e532f40c0dea11ec35b42e3301d17",
+      "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-treesitter-context": {
@@ -86,7 +86,7 @@
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-textobjects"
     },
     "nvim-ts-autotag": {
-      "rev": "d7220b55e16ed3c04e88086256def5d282429493",
+      "rev": "dbecc3dacf47cfb6a68c444fc2243034986a61ee",
       "src": "https://github.com/windwp/nvim-ts-autotag"
     },
     "nvim-ufo": {
@@ -94,7 +94,7 @@
       "src": "https://github.com/kevinhwang91/nvim-ufo"
     },
     "overseer.nvim": {
-      "rev": "cee39c5d6f28285ea739c036f62a220555b09d59",
+      "rev": "7ce566643eab52317c8444ccb99e812da0f85b20",
       "src": "https://github.com/stevearc/overseer.nvim"
     },
     "promise-async": {
@@ -114,7 +114,7 @@
       "src": "https://github.com/akinsho/toggleterm.nvim"
     },
     "tokyonight.nvim": {
-      "rev": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
+      "rev": "d22bc9dfa46761758f9e6a92cec6b490a78f49f8",
       "src": "https://github.com/folke/tokyonight.nvim"
     },
     "vim-matchup": {
