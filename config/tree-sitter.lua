@@ -4,7 +4,6 @@ local ts = require("nvim-treesitter")
 -- parsers to install on startup
 local ensure_installed = {
   "bash",
-  "diff",
   "dockerfile",
   "fish",
   "git_config",
@@ -21,6 +20,7 @@ local ensure_installed = {
 -- never auto install these, use built-in Neovim treesitter parsers instead
 local noauto_install = {
   "c",
+  "diff",
   "lua",
   "markdown",
   "markdown_inline",
