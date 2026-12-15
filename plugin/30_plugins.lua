@@ -106,6 +106,7 @@ now_if_args(function()
     "tofu_ls",
     "ty",
     "vtsls",
+    "vue_ls",
     "yamlls",
     "zls",
   })
