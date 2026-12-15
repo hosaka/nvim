@@ -15,7 +15,7 @@ o.confirm = true -- Confirm to save changes before exiting modified buffer
 o.mouse = "a" -- Enable mouse for all available modes
 o.sessionoptions = concat({ "buffers", "curdir", "tabpages", "winsize", "help", "globals", "skiprtp", "folds" }) -- Defines what needs to be saved in a session
 o.shada = "'100,<50,s10,:1000,/100,@100,h" -- Limit stored shared data
-o.switchbuf = "usetab" -- Use already opened buffers when switching
+o.switchbuf = "usetab" -- Use already opened buffers when switching (go-to-definition for example)
 o.undofile = true -- Enable persistent undo
 o.wildmode = "noselect,full" -- Command-line completion mode, do not preselect matches
 o.wildoptions = "pum,fuzzy" -- Command-line completion, enable fuzzy matching
@@ -172,11 +172,6 @@ Config.later(function()
   })
 end)
 
--- Netrw
-vim.g.netrw_browse_split = 0
-vim.g.netrw_banner = 0
-vim.g.netrw_winsize = 25
-
 -- Disable runtime plugins
 vim.g.editorconfig = false -- Support for .editorconfig
 vim.g.loaded_man = 1 -- View manpages in Nvim
@@ -190,9 +185,6 @@ vim.g.loaded_spellfile_plugin = 1 -- Support for downloading spell files
 vim.g.loaded_gzip = 1 -- Support for editing gzip archives
 vim.g.loaded_tar = 1 -- Support for editing tar archives
 vim.g.loaded_tarPlugin = 1 -- Plugin for tar archives
-vim.g.loaded_zip = 1 -- Support for editing zip archives
-vim.g.loaded_zipPlugin = 1 -- Plugin for zip archives
-vim.g.loaded_2html_plugin = 1 -- Convert window into HTML
 vim.g.loaded_tutor_mode_plugin = 1 -- Interactive tutorials
 
 vim.g.loaded_python3_provider = 0 -- Python3 plugin provider
