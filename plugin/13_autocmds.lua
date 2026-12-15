@@ -14,7 +14,7 @@ vim.api.nvim_create_autocmd("VimResized", {
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup("close_with_q"),
   pattern = {
-    "checkhealh",
+    "checkhealth",
     "dap-float",
     "git",
     "help",
@@ -53,8 +53,7 @@ vim.api.nvim_create_autocmd("TermOpen", {
         active = function()
           local mode, mode_hl = ministatus.section_mode({ trunc_width = 120 })
           local term_title = tostring(vim.api.nvim_buf_get_var(event.buf, "term_title"))
-          local term_number = tostring(vim.api.nvim_buf_get_var(event.buf, "toggle_number"))
-
+          local term_number = tostring(vim.b[event.buf].toggle_number or "")
           local term_proc = vim.split(vim.split(term_title, ";")[1], ":")
 
           return ministatus.combine_groups({

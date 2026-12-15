@@ -147,7 +147,7 @@ end
 ---@param keys string
 ---@param opts? vim.keymap.set.Opts | { mode: string | string[] }
 function HosakaToggle:map(keys, opts)
-  opts = opts or {}
+  opts = vim.tbl_extend("force", {}, opts or {})
   local mode = opts.mode or "n"
   opts.mode = nil
   opts.desc = opts.desc or ("Toggle " .. self.opts.name)

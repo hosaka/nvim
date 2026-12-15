@@ -3,7 +3,7 @@ return {
     json = {
       format = { enable = true },
       validate = { enable = true },
-      schemas = require("schemastore").yaml.schemas(),
+      schemas = require("schemastore").json.schemas(),
     },
   },
 }

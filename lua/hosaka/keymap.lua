@@ -13,7 +13,8 @@ local HosakaKeymap = {}
 ---@param rhs string|function
 ---@param opts? hosaka.keymap.MapOpts
 function HosakaKeymap.map(lhs, rhs, opts)
-  opts = opts or {}
+  -- copy, as `opts` can be shared between calls (e.g. LSP keymaps on each attach)
+  opts = vim.tbl_extend("force", {}, opts or {})
   local mode = opts.mode or "n"
   opts.mode = nil
   vim.keymap.set(mode, lhs, rhs, opts)
@@ -32,7 +33,7 @@ end
 ---@param lhs_to string
 ---@param opts? vim.keymap.set.Opts | { mode: string }
 function HosakaKeymap.remap(lhs_from, lhs_to, opts)
-  opts = opts or {}
+  opts = vim.tbl_extend("force", {}, opts or {})
   local mode = opts.mode or "n"
   opts.mode = nil
   local keymap = vim.fn.maparg(lhs_from, mode, false, true)

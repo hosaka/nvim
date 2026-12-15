@@ -198,7 +198,7 @@ mapl("mc", [[<cmd>lua MiniMap.close()<cr>]], { desc = "Close" })
 mapl("mf", [[<cmd>lua MiniMap.toggle_focus()<cr>]], { desc = "Focus toggle" })
 mapl("mo", [[<cmd>lua MiniMap.open()<cr>]], { desc = "Open" })
 mapl("mr", [[<cmd>lua MiniMap.refresh()<cr>]], { desc = "Refresh" })
-mapl("ms", [[<cmd>lua MiniMap.refresh()<cr>]], { desc = "Side toggle" })
+mapl("ms", [[<cmd>lua MiniMap.toggle_side()<cr>]], { desc = "Side toggle" })
 mapl("mm", [[<cmd>lua MiniMap.toggle()<cr>]], { desc = "Toggle" })
 
 -- o is for options

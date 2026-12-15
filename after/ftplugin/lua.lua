@@ -2,7 +2,7 @@
 vim.bo.comments = ":---,:--"
 
 -- custom textobjects
-vim.b.minai_config = {
+vim.b.miniai_config = {
   custom_textobjects = {
     s = { "%[%[().-()%]%]" },
   },

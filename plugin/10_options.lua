@@ -127,7 +127,7 @@ vim.filetype.add({
 -- Pattern for a start of 'numbered' list (used in `gw`).
 -- At least one special character (0-9, -, +, *) optionally followed by some
 -- punctuation (. or ')') followed by at least one space.
-o.formatlistpat = [[^s\*[0-9\-\+\*]\+[\.\)]*\s\+]]
+o.formatlistpat = [[^\s*[0-9\-\+\*]\+[\.\)]*\s\+]]
 
 -- Spelling
 opt.complete:append("kspell") -- Add spellcheck options for autocomplete

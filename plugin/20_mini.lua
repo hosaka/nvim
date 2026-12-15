@@ -325,7 +325,6 @@ later(function()
       gen_integration.diagnostic(),
     },
   })
-  vim.keymap.set({ "n" }, [[<Esc>]], [[:nohlsearch<cr>]], { desc = "Cancel hlsearch", silent = true })
 end)
 
 later(function()
@@ -395,7 +394,7 @@ later(function()
       add = "gza",
       delete = "gzd",
       find = "gzf",
-      find_left = "gzf",
+      find_left = "gzF",
       highlight = "gzh",
       replace = "gzr",
       update_n_lines = "gzn",

@@ -1,7 +1,7 @@
 return {
   on_attach = function(client, buffer)
     -- disable hover in favor of pyright
-    client.server_capabilities.hoverProvide = false
+    client.server_capabilities.hoverProvider = false
 
     vim.keymap.set("n", "<Leader>co", function()
       vim.lsp.buf.code_action({
