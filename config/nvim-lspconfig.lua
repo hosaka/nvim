@@ -91,41 +91,6 @@ local bindings = {
   ["textDocument/references"] = {
     { mapper = mapl, lhs = "cR", rhs = "<cmd>lua vim.lsp.buf.references()<cr>", opts = { desc = "Find references" } },
   },
-  -- int nvim 0.12 the LSP client:supports_method() no longer accepts this capability but it still works
-  ["textDocument/publishDiagnostic"] = {
-    {
-      mapper = mapl,
-      lhs = "cd",
-      rhs = "<cmd>lua vim.diagnostic.open_float()<cr>",
-      opts = { desc = "Diagnostic popup" },
-    },
-    {
-      mapper = mapl,
-      lhs = "cD",
-      rhs = function()
-        vim.diagnostic.setqflist()
-        -- expand source lines in quickfix items
-        require("quicker").refresh()
-      end,
-      opts = { desc = "Diagnostic quickfix" },
-    },
-    {
-      toggle = true,
-      lhs = "od",
-      name = "line diagnostics",
-      get = function()
-        -- switches between built-in diagnostic virtual text and virtual lines
-        return function()
-          return not vim.diagnostic.config().virtual_lines
-        end
-      end,
-      set = function()
-        return function(state)
-          vim.diagnostic.config({ virtual_text = state, virtual_lines = not state })
-        end
-      end,
-    },
-  },
   ["textDocument/inlayHint"] = {
     {
       toggle = true,
@@ -171,8 +136,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     for capability, binding in pairs(bindings) do
       if client:supports_method(capability) then
         for _, keybind in ipairs(binding) do
-          local opts = keybind.opts or {}
-          opts.buf = buffer
+          local opts = vim.tbl_extend("force", keybind.opts or {}, { buf = buffer })
 
           if keybind.toggle then
             Hosaka.toggle({
