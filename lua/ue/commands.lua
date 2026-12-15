@@ -76,14 +76,10 @@ H.project = {
 -- plugin functions
 H.setup_config = function(config)
   -- if props are not present in user config take them from the default config
-  vim.validate({ config = { config, "table", true } })
+  vim.validate("config", config, "table", true)
   config = vim.tbl_deep_extend("force", vim.deepcopy(H.default_config), config or {})
-  vim.validate({
-    engine = { config.engine, "table" },
-  })
-  vim.validate({
-    ["engine.path"] = { config.engine.path, "string" },
-  })
+  vim.validate("engine", config.engine, "table")
+  vim.validate("engine.path", config.engine.path, "string")
   return config
 end
 
@@ -111,14 +107,14 @@ H.setup_project = function()
 end
 
 H.find_extension = function(path, extension)
-  local dir = vim.loop.fs_opendir(path)
+  local dir = vim.uv.fs_opendir(path)
   if not dir then
     return nil
   end
 
-  local handle = vim.loop.fs_scandir(path)
+  local handle = vim.uv.fs_scandir(path)
   while handle do
-    local filename, _ = vim.loop.fs_scandir_next(handle)
+    local filename, _ = vim.uv.fs_scandir_next(handle)
     if not filename then
       break
     end

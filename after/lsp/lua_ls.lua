@@ -37,7 +37,7 @@ return {
     if client:supports_method("textDocument/definition") then
       Hosaka.keymap.map("gd", function()
         return vim.lsp.buf.definition({ on_list = luals_on_list })
-      end, { buffer = buffer, desc = "Go to Lua definition" })
+      end, { buf = buffer, desc = "Go to Lua definition" })
     end
   end,
   capabilities = {},

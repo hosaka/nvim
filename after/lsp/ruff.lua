@@ -11,7 +11,7 @@ return {
           diagnostics = {},
         },
       })
-    end, { buffer = buffer, desc = "Organize imports" })
+    end, { buf = buffer, desc = "Organize imports" })
   end,
   -- init_options = {
   --   settings = {},

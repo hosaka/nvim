@@ -67,10 +67,8 @@ o.fillchars = concat({
 }) -- Special UI symbols
 o.listchars = concat({ "extends:…", "nbsp:␣", "precedes:…", "tab:> " }) -- Special text symbols
 
-if vim.fn.has("nvim-0.12") == 1 then
-  -- Enable experimental UI grid
-  require("vim._core.ui2").enable({ enable = true })
-end
+-- Enable experimental UI grid
+require("vim._core.ui2").enable({ enable = true })
 
 vim.g.markdown_recommended_style = 0 -- Fix markdown indentation settings
 
@@ -94,7 +92,6 @@ o.smartcase = true -- Don't ignore case with capitals
 o.smartindent = true -- Insert indents automatically
 o.tabstop = 2 -- Number of spaces tabs count for
 o.updatetime = 200 -- Save swap file and trigger CursorHold
-o.virtualedit = "block" -- Allow going past the end line in visual block mode
 
 -- `bigfile` filetype
 -- some plugins will be disabled for files larger than this size, see `after/ftplugin/bigfile.lua`

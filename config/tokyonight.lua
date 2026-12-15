@@ -12,7 +12,7 @@ require("tokyonight").setup({
 })
 
 -- reload on SIGUSR1 signal from Noctalia
-vim.loop.new_signal():start("sigusr1", function()
+vim.uv.new_signal():start("sigusr1", function()
   vim.schedule(function()
     switch_colorscheme()
   end)

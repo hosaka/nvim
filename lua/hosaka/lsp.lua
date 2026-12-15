@@ -3,7 +3,7 @@
 local HosakaLsp = {}
 
 local H = {
-  uv = vim.uv or vim.loop,
+  uv = vim.uv,
 }
 
 ---@param path string

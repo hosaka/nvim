@@ -108,7 +108,7 @@ local pick_buffer_lines = function(buffer, items, query, opts)
           local prefix_length = prefix_lengths[line] or 0
           local start_col = (line == sr) and (sc + prefix_length) or prefix_length
           local end_col = (line == er) and (ec + prefix_length) or -1
-          vim.api.nvim_buf_add_highlight(buffer, ns, "@" .. hl, picker_line, start_col, end_col)
+          vim.hl.range(buffer, ns, "@" .. hl, { picker_line, start_col }, { picker_line, end_col })
         end
       end
     end

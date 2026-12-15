@@ -29,7 +29,7 @@ vim.api.nvim_create_autocmd("FileType", {
   },
   callback = function(event)
     vim.bo[event.buf].buflisted = false
-    vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = event.buf, silent = true, desc = "Quit buffer" })
+    vim.keymap.set("n", "q", "<cmd>close<cr>", { buf = event.buf, silent = true, desc = "Quit buffer" })
   end,
 })
 
@@ -71,7 +71,7 @@ vim.api.nvim_create_autocmd("TermOpen", {
     --   if opts.silent == nil then
     --     opts.silent = true
     --   end
-    --   opts.buffer = event.buf
+    --   opts.buf = event.buf
     --   vim.keymap.set(mode, key, cmd, opts)
     -- end
     -- map("t", "<Esc><Esc>", [[<C-\><C-n>]], { desc = "Normal mode" })

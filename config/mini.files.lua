@@ -31,7 +31,7 @@ local map_split = function(buf_id, lhs, direction, close_on_file)
   end
 
   local desc = "Open in " .. direction .. " split"
-  vim.keymap.set("n", lhs, rhs, { buffer = buf_id, desc = desc })
+  vim.keymap.set("n", lhs, rhs, { buf = buf_id, desc = desc })
 end
 
 local set_cwd = function()
@@ -54,10 +54,10 @@ vim.api.nvim_create_autocmd("User", {
       "n",
       "<CR>",
       [[<cmd>lua MiniFiles.go_in({ close_on_file = true})<cr>]],
-      { buffer = buf_id, desc = "Open" }
+      { buf = buf_id, desc = "Open" }
     )
-    vim.keymap.set("n", "g.", toggle_dotfiles, { buffer = buf_id, desc = "Toggle hidden" })
-    vim.keymap.set("n", "gc", set_cwd, { buffer = buf_id, desc = "Set cwd" })
+    vim.keymap.set("n", "g.", toggle_dotfiles, { buf = buf_id, desc = "Toggle hidden" })
+    vim.keymap.set("n", "gc", set_cwd, { buf = buf_id, desc = "Set cwd" })
     map_split(buf_id, "<C-s>", "horizontal", false)
     map_split(buf_id, "<C-v>", "vertical", false)
     map_split(buf_id, "<C-w>s", "horizontal", true)
