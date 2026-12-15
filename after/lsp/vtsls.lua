@@ -10,8 +10,45 @@ end
 
 local vue_path = vue_language_server_path()
 
+-- same for TypeScript and JavaScript, shown when toggled on (see `config/nvim-lspconfig.lua`)
+local inlay_hints = {
+  enumMemberValues = { enabled = true },
+  functionLikeReturnTypes = { enabled = true },
+  parameterNames = { enabled = "all", suppressWhenArgumentMatchesName = false },
+  parameterTypes = { enabled = true },
+  propertyDeclarationTypes = { enabled = true },
+  variableTypes = { enabled = true, suppressWhenTypeMatchesName = false },
+}
+
+---@param kind string
+local function source_action(kind)
+  return function()
+    vim.lsp.buf.code_action({
+      apply = true,
+      ---@diagnostic disable-next-line: assign-type-mismatch
+      context = { only = { kind }, diagnostics = {} },
+    })
+  end
+end
+
 return {
+  on_attach = function(_, buffer)
+    vim.keymap.set(
+      "n",
+      "<Leader>co",
+      source_action("source.organizeImports"),
+      { buf = buffer, desc = "Organize imports" }
+    )
+    vim.keymap.set(
+      "n",
+      "<Leader>cu",
+      source_action("source.removeUnusedImports"),
+      { buf = buffer, desc = "Remove unused imports" }
+    )
+  end,
   settings = {
+    typescript = { inlayHints = inlay_hints },
+    javascript = { inlayHints = inlay_hints },
     vtsls = {
       tsserver = {
         globalPlugins = vue_path and {
