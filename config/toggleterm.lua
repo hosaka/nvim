@@ -18,6 +18,10 @@ H.lazygit = Terminal:new({
   direction = "float",
   hidden = true,
   on_open = function(term)
+    -- after lazygit-nvim closes the float, reopening it restores the cursor in
+    -- lazygit's last column, and the global 'sidescrolloff' scrolls the view
+    -- sideways before toggleterm zeroes it for the window
+    vim.fn.winrestview({ leftcol = 0 })
     vim.cmd([[startinsert!]])
     vim.api.nvim_buf_set_keymap(term.bufnr, "n", "q", "<cmd>close<cr>", { noremap = true, silent = true })
   end,
