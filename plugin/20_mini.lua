@@ -219,8 +219,6 @@ later(function()
       { mode = "n", keys = "<c-w>" },
       -- z key
       { mode = { "n", "x" }, keys = "z" },
-      -- s key
-      { mode = { "n", "x" }, keys = "s" },
     },
     window = {
       config = {
@@ -285,32 +283,6 @@ end)
 
 later(function()
   require("mini.input").setup()
-end)
-
-later(function()
-  require("mini.jump").setup()
-end)
-
-later(function()
-  local jump2d = require("mini.jump2d")
-  jump2d.setup({
-    labels = "asdfghjkl'",
-    spotter = jump2d.gen_spotter.pattern("[^%s%p]+"),
-    view = {
-      dim = true,
-      n_steps_ahead = 2,
-    },
-    mappings = {
-      -- disable built-in <CR> to start jumping, use the keymap below
-      start_jumping = "",
-    },
-  })
-  vim.keymap.set(
-    { "n", "x", "o" },
-    "sj",
-    [[<cmd>lua MiniJump2d.start(MiniJump2d.builtin_opts.single_character)<cr>]],
-    { desc = "Jump" }
-  )
 end)
 
 later(function()

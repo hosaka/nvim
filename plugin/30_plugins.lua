@@ -184,6 +184,11 @@ later(function()
 end)
 
 later(function()
+  add({ gh("folke/flash.nvim") })
+  source("config/flash.lua")
+end)
+
+later(function()
   vim.cmd([[packadd nvim.undotree]])
 end)
 
