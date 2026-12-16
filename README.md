@@ -48,7 +48,7 @@ I have previously used [mini.deps](https://github.com/nvim-mini/mini.nvim/blob/m
 
 - [x] Keep quickfix in focus when navigating items, until closed with `q`
 - [x] Try setting up [nvim-dap](https://github.com/mfussenegger/nvim-dap) for some LSPs
-- [ ] Replace tokyonight colorscheme with a base16 generated one
+- [x] Replace tokyonight colorscheme with a generated one
 
 ### Repo
 

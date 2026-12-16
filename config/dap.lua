@@ -1,6 +1,5 @@
 local dap, dapui = require("dap"), require("dapui")
 
--- note: DapStoppedLine is defined in tokyonight.nvim
 local signs = {
   Stopped = { "󰁕 ", "DiagnosticWarn", "DapStoppedLine" },
   Breakpoint = { " ", "DiagnosticError" },

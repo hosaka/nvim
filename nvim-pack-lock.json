@@ -41,6 +41,10 @@
       "rev": "5de9ae29a88d8ef668b70752aefa31af37dbc281",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
+    "noctalia.nvim": {
+      "rev": "3a012c60ce9b70d815a9374acbdad0762a651d13",
+      "src": "https://github.com/hosaka/noctalia.nvim"
+    },
     "nvim-bqf": {
       "rev": "fe83fafb9ed0d2144285aa2586a2674ec340aef9",
       "src": "https://github.com/kevinhwang91/nvim-bqf"
@@ -96,10 +100,6 @@
     "toggleterm.nvim": {
       "rev": "9a88eae817ef395952e08650b3283726786fb5fb",
       "src": "https://github.com/akinsho/toggleterm.nvim"
-    },
-    "tokyonight.nvim": {
-      "rev": "d22bc9dfa46761758f9e6a92cec6b490a78f49f8",
-      "src": "https://github.com/folke/tokyonight.nvim"
     },
     "vim-matchup": {
       "rev": "0106b1afd4a2f7e1098037b5ceb161bab7471088",

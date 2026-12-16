@@ -49,8 +49,9 @@ end
 -- immediate config ------------------------------------------------------------
 
 now(function()
-  add({ gh("folke/tokyonight.nvim") })
-  source("config/tokyonight.lua")
+  add({ gh("hosaka/noctalia.nvim") })
+  require("noctalia").setup({ dim_inactive = true })
+  vim.cmd.colorscheme("noctalia")
 end)
 
 -- immediate or delayed config -------------------------------------------------
