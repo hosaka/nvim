@@ -82,7 +82,7 @@ mapl("bw", [[<cmd>lua MiniBufremove.wipeout()<cr>]], { desc = "Wipeout" })
 mapl("bW", [[<cmd>lua MiniBufremove.wipeout(0, true)<cr>]], { desc = "Wipeout!" })
 mapl("by", [[<cmd>lua Hosaka.copy_relative_filepath()<cr>]], { desc = "Yank filepath (relative)" })
 mapl("bY", [[<cmd>lua Hosaka.copy_absolute_filepath()<cr>]], { desc = "Yank filepath (absolute)" })
-mapl("bo", [[<cmd>%bdelete|edit#<cr>]], { desc = "Close others" })
+mapl("bo", [[<cmd>lua Hosaka.delete_other_buffers()<cr>]], { desc = "Close others" })
 
 -- c is for code
 -- also see `config/nvim-lspconfig.lua` for LSP and language specific keymaps

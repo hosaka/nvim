@@ -55,6 +55,18 @@ function Hosaka.new_scratch_buffer()
   return buffer
 end
 
+--- Delete every listed buffer except the current one, unlike `%bdelete|edit#`
+--- this leaves no empty [No Name] buffer behind, keeps the window layout and
+--- skips unlisted buffers (like the hidden lazygit terminal)
+function Hosaka.delete_other_buffers()
+  local current = vim.api.nvim_get_current_buf()
+  for _, buffer in ipairs(vim.api.nvim_list_bufs()) do
+    if buffer ~= current and vim.bo[buffer].buflisted then
+      MiniBufremove.delete(buffer)
+    end
+  end
+end
+
 function Hosaka.copy_relative_filepath()
   local path = vim.fn.expand("%")
   vim.fn.setreg("+", path)
