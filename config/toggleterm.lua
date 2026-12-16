@@ -1,11 +1,13 @@
 local H = {}
 
+H.on_create = function()
+  vim.opt_local.foldcolumn = "0"
+  vim.opt_local.signcolumn = "no"
+end
+
 require("toggleterm").setup({
   float_opts = { border = "rounded" },
-  on_create = function()
-    vim.opt_local.foldcolumn = "0"
-    vim.opt_local.signcolumn = "no"
-  end,
+  on_create = H.on_create,
   winbar = {
     enabled = true,
   },
@@ -14,16 +16,23 @@ require("toggleterm").setup({
 local Terminal = require("toggleterm.terminal").Terminal
 
 H.lazygit = Terminal:new({
-  cmd = "lazygit --git-dir=$(git rev-parse --git-dir) --work-tree=$(realpath .)",
+  -- toggleterm-lazygit.yml overrides some lazygit keybindings
+  cmd = "lazygit --git-dir=$(git rev-parse --git-dir) --work-tree=$(realpath .)"
+    .. " --override-config-file="
+    .. vim.fn.stdpath("config")
+    .. "/config/toggleterm-lazygit.yml",
   direction = "float",
   hidden = true,
-  on_open = function(term)
+  on_create = function(term)
+    H.on_create()
+    vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = term.bufnr, silent = true })
+  end,
+  on_open = function()
     -- after lazygit-nvim closes the float, reopening it restores the cursor in
     -- lazygit's last column, and the global 'sidescrolloff' scrolls the view
     -- sideways before toggleterm zeroes it for the window
     vim.fn.winrestview({ leftcol = 0 })
     vim.cmd([[startinsert!]])
-    vim.api.nvim_buf_set_keymap(term.bufnr, "n", "q", "<cmd>close<cr>", { noremap = true, silent = true })
   end,
 })
 Hosaka.toggle_lazygit = function()

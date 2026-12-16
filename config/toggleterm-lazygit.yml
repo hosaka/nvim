@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json
+
+# overrides ~/.config/lazygit/config.yml when lazygit runs in nvim's toggleterm
+# float, see toggleterm.lua
+#
+# `q` hides lazygit's window instead of quitting, lazygit keeps running in its
+# hidden terminal and comes back instantly with the same toggle, <c-c> still quits
+keybinding:
+  universal:
+    quit: <disabled>
+
+customCommands:
+  - key: q
+    context: global
+    description: Hide lazygit
+    command: nvim --server "$NVIM" --remote-expr 'nvim_win_close(0, v:false)'
+    output: none
