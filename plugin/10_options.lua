@@ -1,3 +1,14 @@
+-- Environment
+vim.env.PATH = table.concat({
+  -- mise shims pick tool versions from the directory it runs in, so tools
+  -- follow the project when switching sessions. This also covers neovide starting
+  -- from the desktop envionment and not inheriting the shell env.
+  vim.env.HOME .. "/.local/share/mise/shims",
+  -- for tools installed by hand that are otherwise not on PATH
+  vim.env.HOME .. "/.local/bin",
+  vim.env.PATH,
+}, ":")
+
 -- Leader key
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
