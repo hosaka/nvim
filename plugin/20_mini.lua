@@ -155,6 +155,8 @@ later(function()
         a = { "@block.outer", "@conditional.outer", "@loop.outer" },
         i = { "@block.inner", "@conditional.inner", "@loop.inner" },
       }),
+      -- assignment: `a=` whole assignment, `i=` right hand side (value)
+      ["="] = ai.gen_spec.treesitter({ a = "@assignment.outer", i = "@assignment.rhs" }),
     },
     -- search_method = "cover",
     -- keep built-in treesitter incremental selection (`an`/`in`) working

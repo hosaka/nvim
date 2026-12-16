@@ -110,17 +110,6 @@ require("nvim-treesitter-textobjects").setup({
 local map = Hosaka.keymap.map
 local mapl = Hosaka.keymap.mapl
 
--- selecting textobjects
--- most are already handled by mini.ai (e.g. `vam` to select around function)
-local select = require("nvim-treesitter-textobjects.select")
-
-map("l=", function()
-  select.select_textobject("@assignment.lhs")
-end, { mode = { "x", "o" }, desc = "Left hand side of an assignment" })
-map("r=", function()
-  select.select_textobject("@assignment.rhs")
-end, { mode = { "x", "o" }, desc = "Right hand side of an assignment" })
-
 -- moving textobjects
 local move = require("nvim-treesitter-textobjects.move")
 
