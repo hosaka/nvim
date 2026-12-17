@@ -132,7 +132,6 @@ later(function()
   add({
     -- prebuilt fuzzy matcher binary is downloaded for the checked out tag
     { src = gh("saghen/blink.cmp"), version = vim.version.range("1") },
-    gh("rafamadriz/friendly-snippets"),
     -- (optional) use treesitter to highlight completion items
     gh("xzbdmw/colorful-menu.nvim"),
   })

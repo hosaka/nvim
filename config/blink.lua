@@ -57,6 +57,10 @@ require("blink.cmp").setup({
       },
     },
   },
+  -- snippets from `snippets/*.lua`
+  snippets = {
+    preset = "mini_snippets",
+  },
   signature = {
     enabled = true,
     window = {

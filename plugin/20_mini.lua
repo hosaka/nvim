@@ -356,6 +356,21 @@ later(function()
 end)
 
 later(function()
+  -- used by blink.cmp as the snippet engine and completion source, see `config/blink.lua`
+  -- jump between placeholders with <C-l>/<C-h> but blink's <Tab>/<S-Tab> also works
+  local minisnippets = require("mini.snippets")
+  minisnippets.setup({
+    snippets = {
+      -- snippets for every language
+      minisnippets.gen_loader.from_file(vim.fn.stdpath("config") .. "/snippets/all.lua"),
+      -- `snippets/<lang>.lua` from 'runtimepath'
+      -- uses the language at cursor (lua in a markdown code block also works)
+      minisnippets.gen_loader.from_lang(),
+    },
+  })
+end)
+
+later(function()
   require("mini.splitjoin").setup()
 end)
 
