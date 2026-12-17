@@ -5,6 +5,15 @@ minipick.setup({
     -- choosing marked items will send them to quickfix list
     choose_marked = "<C-q>",
   },
+  source = {
+    -- with nothing marked, choose all matches instead (e.g. the filtered files)
+    choose_marked = function(items, opts)
+      if #items == 0 then
+        items = (minipick.get_picker_matches() or {}).all or {}
+      end
+      return minipick.default_choose_marked(items, opts)
+    end,
+  },
   window = {
     config = function()
       -- centered on screen
