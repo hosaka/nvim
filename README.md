@@ -24,7 +24,7 @@ NVIM_APPNAME=hosaka/nvim/ nvim
 
 - **Required**:
 
-  - neovim>=0.12, tree-sitter>=0.25, git
+  - neovim>=0.13, tree-sitter>=0.26, git
   - C compiler (gcc, clang, zig) as required by tree-sitter. On Alpine Lunux `musl-dev` is needed for header files. If MSVC on Windows causes issues, Zig can be used instead.
 
 - **Optional**:
