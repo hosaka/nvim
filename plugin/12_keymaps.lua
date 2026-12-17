@@ -297,6 +297,7 @@ end
 
 mapl("pu", [[<cmd>packupdate<cr>]], { desc = "Update" })
 mapl("pl", [[<cmd>packupdate ++offline<cr>]], { desc = "List" })
+mapl("ps", [[<cmd>restart packupdate ++lockfile<cr>]], { desc = "Sync Lockfile" })
 mapl("pd", pack_delete, { desc = "Delete" })
 
 -- q is for quit
