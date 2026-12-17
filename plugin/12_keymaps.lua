@@ -275,7 +275,7 @@ mapl("rt", [[<cmd>OverseerToggle<cr>]], { desc = "Toggle" })
 -- s is for session
 mapl("sd", [[<cmd>lua MiniSessions.select("delete")<cr>]], { desc = "Delete" })
 mapl("sn", [[<cmd>lua vim.ui.input({ prompt = "Session name"}, MiniSessions.write) <cr>]], { desc = "New" })
-mapl("sr", [[<cmd>lua MiniSessions.select("read")<cr>]], { desc = "Read" })
+mapl("so", [[<cmd>lua MiniSessions.select("read")<cr>]], { desc = "Open" })
 mapl("sR", [[<cmd>lua MiniSessions.restart()<cr>]], { desc = "Restart" })
 mapl("sw", [[<cmd>lua MiniSessions.write()<cr>]], { desc = "Write current" })
 
