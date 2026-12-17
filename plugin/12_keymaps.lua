@@ -86,13 +86,14 @@ mapl("bo", [[<cmd>lua Hosaka.delete_other_buffers()<cr>]], { desc = "Close other
 
 -- c is for code
 -- also see `config/nvim-lspconfig.lua` for LSP and language specific keymaps
-mapl("cl", [[<cmd>lua require("quicker").toggle({ loclist=true })<cr>]], { desc = "Toggle loclist" })
-mapl("cq", [[<cmd>lua require("quicker").toggle()<cr>]], { desc = "Toggle quickfix" })
 mapl("cd", [[<cmd>lua vim.diagnostic.open_float()<cr>]], { desc = "Diagnostic popup" })
-mapl("cD", function()
+mapl("cq", function()
   vim.diagnostic.setqflist()
   -- expand source lines in quickfix items
-  require("quicker").refresh()
+  local has_quicker, quicker = pcall(require, "quicker")
+  if has_quicker then
+    quicker.refresh()
+  end
 end, { desc = "Diagnostic quickfix" })
 
 -- d is for debug
@@ -141,12 +142,27 @@ local edit_config_file = function(filename)
   return string.format("<cmd>edit %s/plugin/%s<cr>", vim.fn.stdpath("config"), filename)
 end
 
-local explore_locations = function()
-  vim.cmd(vim.fn.getloclist(0, { winid = true }).winid ~= 0 and "lclose" or "lopen")
-end
+-- toggles the quickfix or location list, with quicker if available
+local explore_list = function(loclist)
+  -- height of the quickfix and location list windows
+  -- note: without a fixed height quicker sizes the window to the number of items
+  local list_height = 10
 
-local explore_quickfix = function()
-  vim.cmd(vim.fn.getqflist({ winid = true }).winid ~= 0 and "cclose" or "copen")
+  local has_quicker, quicker = pcall(require, "quicker")
+  if has_quicker then
+    quicker.toggle({ loclist = loclist, height = list_height })
+    return
+  end
+  local prefix = loclist and "l" or "c"
+  local winid = loclist and vim.fn.getloclist(0, { winid = 0 }).winid or vim.fn.getqflist({ winid = 0 }).winid
+  if winid ~= 0 then
+    vim.cmd[prefix .. "close"]()
+    return
+  end
+  local ok, err = pcall(vim.cmd[prefix .. "open"], { count = list_height })
+  if not ok then
+    vim.notify(err, vim.log.levels.ERROR)
+  end
 end
 
 mapl("er", [[<cmd>lua Hosaka.lsp.rename_file()<cr>]], { desc = "Rename file" })
@@ -157,8 +173,12 @@ mapl("ek", edit_config_file("12_keymaps.lua"), { desc = "Keymaps config" })
 mapl("ep", edit_config_file("30_plugins.lua"), { desc = "Plugins config" })
 mapl("en", [[<cmd>lua MiniNotify.show_history()<cr>]], { desc = "Notifications" })
 mapl("ef", [[<cmd>lua MiniFiles.open(vim.api.nvim_buf_get_name(0))<cr>]], { desc = "File directory" })
-mapl("eq", explore_quickfix, { desc = "Quickfix" })
-mapl("eQ", explore_locations, { desc = "Locations" })
+mapl("eq", function()
+  explore_list(false)
+end, { desc = "Quickfix" })
+mapl("el", function()
+  explore_list(true)
+end, { desc = "Locations" })
 mapl("eu", [[<cmd>Undotree<cr>]], { desc = "Undo tree" })
 
 -- f is for find
