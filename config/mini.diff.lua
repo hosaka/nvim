@@ -7,7 +7,7 @@ require("mini.diff").setup({
 -- Shows the reference text (Git index by default) of the current buffer in a split, in diff mode.
 -- While open, `q` closes the diff, `[c` `]c` go to changes instead of comments (mini.bracketed).
 Hosaka.diff_split = function()
-  local data = MiniDiff.get_buf_data()
+  local data = MiniDiff.get_buf_data(0)
   if not (data and data.ref_text) then
     return vim.notify("No mini.diff reference for this buffer")
   end
