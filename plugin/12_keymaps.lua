@@ -88,7 +88,13 @@ mapl("bo", [[<cmd>lua Hosaka.delete_other_buffers()<cr>]], { desc = "Close other
 -- also see `config/nvim-lspconfig.lua` for LSP and language specific keymaps
 mapl("cd", [[<cmd>lua vim.diagnostic.open_float()<cr>]], { desc = "Diagnostic popup" })
 mapl("cq", function()
-  vim.diagnostic.setqflist()
+  local title = "Diagnostics"
+  local qf = vim.fn.getqflist({ winid = 0, title = 0 })
+  if qf.winid ~= 0 and qf.title == title then
+    vim.cmd.cclose()
+    return
+  end
+  vim.diagnostic.setqflist({ title = title })
   -- expand source lines in quickfix items
   local has_quicker, quicker = pcall(require, "quicker")
   if has_quicker then
