@@ -362,10 +362,16 @@ later(function()
   minisnippets.setup({
     snippets = {
       -- snippets for every language
-      minisnippets.gen_loader.from_file(vim.fn.stdpath("config") .. "/snippets/all.lua"),
+      minisnippets.gen_loader.from_file(vim.fn.stdpath("config") .. "/snippets/global.lua"),
       -- `snippets/<lang>.lua` from 'runtimepath'
       -- uses the language at cursor (lua in a markdown code block also works)
-      minisnippets.gen_loader.from_lang(),
+      minisnippets.gen_loader.from_lang({
+        -- tree-sitter languages that differ from the snippet file name
+        lang_patterns = {
+          markdown_inline = { "markdown.lua" },
+          sh = { "bash.lua" },
+        },
+      }),
     },
   })
 end)
