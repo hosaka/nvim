@@ -256,49 +256,10 @@ Hosaka.toggle({
 }):mapl("od")
 
 -- p is for plugin
--- deletes the current plugin, or all marked plugins (<C-x> to mark)
-local pack_delete = function()
-  local minipick = require("mini.pick")
-
-  local delete = function(items)
-    local names = vim.tbl_map(function(item)
-      return item.name
-    end, items)
-    -- note: plugins still added in the config are installed again on their next `vim.pack.add()`
-    if #names > 0 and vim.fn.confirm("Delete " .. table.concat(names, ", ") .. "?", "&Yes\n&No", 2) == 1 then
-      vim.pack.del(names, { force = true })
-    end
-  end
-
-  minipick.start({
-    source = {
-      name = "Delete plugin",
-      items = vim.tbl_map(function(plugin)
-        -- not loaded: removed from the config, or not loaded yet (e.g. filetype specific)
-        local text = plugin.spec.name .. (plugin.active and "" or " (not loaded)")
-        return { text = text, name = plugin.spec.name, path = plugin.path }
-      end, vim.pack.get(nil, { info = false })),
-      choose = function(item)
-        local marked = minipick.get_picker_matches().marked
-        local items = #marked > 0 and marked or { item }
-        -- confirm after the picker is closed
-        vim.schedule(function()
-          delete(items)
-        end)
-      end,
-      choose_marked = function(marked)
-        vim.schedule(function()
-          delete(marked)
-        end)
-      end,
-    },
-  })
-end
-
 mapl("pu", [[<cmd>packupdate<cr>]], { desc = "Update" })
 mapl("pl", [[<cmd>packupdate ++offline<cr>]], { desc = "List" })
 mapl("ps", [[<cmd>restart packupdate ++lockfile<cr>]], { desc = "Sync Lockfile" })
-mapl("pd", pack_delete, { desc = "Delete" })
+mapl("pd", [[<cmd>Pick delete_plugins<cr>]], { desc = "Delete" })
 
 -- q is for quit
 mapl("qq", [[<cmd>quitall<cr>]], { desc = "Quit all" })

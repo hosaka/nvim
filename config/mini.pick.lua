@@ -164,3 +164,43 @@ local function pick_open_buffers()
 end
 
 minipick.registry.open_buffers = pick_open_buffers
+
+-- deletes selected or marked plugins (<C-x> to mark)
+minipick.registry.delete_plugins = function()
+  local delete = function(items)
+    local names = vim.tbl_map(function(item)
+      return item.name
+    end, items)
+    if #names > 0 and vim.fn.confirm("Delete " .. table.concat(names, ", ") .. "?", "&Yes\n&No", 2) == 1 then
+      vim.pack.del(names, { force = true })
+    end
+  end
+
+  -- lockfile as it was before startup, see `init.lua`
+  local lock = Config.pack_lock
+
+  return minipick.start({
+    source = {
+      name = "Delete plugin",
+      items = vim.tbl_map(function(plugin)
+        local name = plugin.spec.name
+        -- not loaded: not loaded yet (e.g. filetype specific)
+        -- not used: also not in the lockfile, e.g. removed on another machine
+        local state = plugin.active and "" or (lock and not lock[name]) and " (not used)" or " (not loaded)"
+        return { text = name .. state, name = name, path = plugin.path }
+      end, vim.pack.get(nil, { info = false })),
+      choose = function(item)
+        local marked = minipick.get_picker_matches().marked
+        local items = #marked > 0 and marked or { item }
+        vim.schedule(function()
+          delete(items)
+        end)
+      end,
+      choose_marked = function(marked)
+        vim.schedule(function()
+          delete(marked)
+        end)
+      end,
+    },
+  })
+end

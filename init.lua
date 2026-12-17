@@ -1,6 +1,14 @@
 -- global config table
 _G.Config = {}
 
+-- lockfile snapshot before the first `vim.pack` call
+-- used to mark the plugins that are no longer in the lockfile,
+-- see `delete_plugins` in `config/mini.pick.lua`
+local ok, lock = pcall(function()
+  return vim.json.decode(table.concat(vim.fn.readfile(vim.go.packlockfile), "\n"))
+end)
+Config.pack_lock = ok and lock.plugins or nil
+
 -- install 'mini.nvim'
 vim.pack.add({ "https://github.com/nvim-mini/mini.nvim" })
 
