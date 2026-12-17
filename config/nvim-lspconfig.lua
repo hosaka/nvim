@@ -17,7 +17,7 @@ local mapl = Hosaka.keymap.mapl
 ---@field set fun(buffer: integer):fun(state: boolean) Passed current LSP buffer to create a setter
 ---@field opts? hosaka.keymap.MapOpts
 
---- Key bindings to be created on `LspAttach` and removed on `LspDetach`.
+--- Buffer key bindings to be created on `LspAttach`.
 --- Entries can contain:
 --- - A string key corresponding to an LSP capability (e.g "textDocument/definition"), containing
 ---   bindings that are only applied if the LSP client supports that method.
@@ -153,11 +153,4 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
--- todo: unmap bindings
--- vim.api.nvim_create_autocmd("LspDetach", {
---   group = Hosaka.augroup("lsp_detach"),
---   callback = function(event)
---     local buffer = event.buf
---     local client = vim.lsp.get_client_by_id(event.data.client_id)
---   end,
--- })
+-- note: no `LspDetach` cleanup needed, the bindings are buffer-local and `:bdelete` clears them
