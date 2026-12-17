@@ -150,6 +150,11 @@ require("match-up").setup({
   treesitter = {
     enabled = true,
   },
+  matchparen = {
+    -- don't show off-screen matches, the default replaces the statusline
+    -- treesitter-context already shows the encosing lines at the top
+    offscreen = {},
+  },
 })
 
 -- nvim-treesitter-context
