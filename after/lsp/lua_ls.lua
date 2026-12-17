@@ -52,8 +52,12 @@ return {
       diagnostics = {
         -- common globals
         globals = { "vim" },
-        -- disables workspace diagnostics
-        workspaceDelay = -1,
+
+        -- note: keep workspace diagnostics on, with -1 luals skips re-diagnosing open files after a
+        -- workspace reload (lazydev triggers one when a file adds libraries) leaving stale warnings
+        -- see: https://github.com/folke/lazydev.nvim/issues/137
+        -- workspaceDelay = -1,
+
         -- noisy missing-fields warnings
         disable = { "missing-fields" },
       },
