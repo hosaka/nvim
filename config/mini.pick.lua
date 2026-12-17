@@ -137,33 +137,31 @@ minipick.registry.projects = function()
 end
 
 -- same as default buffers picker but with extra key mappings
-local function pick_open_buffers()
-  minipick.builtin.buffers(nil, {
+minipick.registry.open_buffers = function()
+  -- deletes the current buffer, or all marked buffers
+  local delete_buffers = function()
+    local matches = minipick.get_picker_matches()
+    if matches == nil or matches.current == nil then
+      return
+    end
+    for _, buffer in ipairs(#matches.marked > 0 and matches.marked or { matches.current }) do
+      local ok, err = pcall(vim.cmd.bdelete, buffer.bufnr)
+      if not ok then
+        vim.notify(err, vim.log.levels.ERROR)
+      end
+    end
+    -- drop deleted buffers from the items, the picker keeps the query and the cursor position
+    minipick.set_picker_items(vim.tbl_filter(function(item)
+      return vim.fn.buflisted(item.bufnr) == 1
+    end, minipick.get_picker_items() or {}))
+  end
+
+  return minipick.builtin.buffers(nil, {
     mappings = {
-      delete_buffer = {
-        char = "<C-d>",
-        func = function()
-          local matches = minipick.get_picker_matches()
-          if matches then
-            if next(matches.marked) then
-              for _, buffer in ipairs(matches.marked) do
-                vim.cmd.bdelete(buffer.bufnr)
-              end
-            elseif matches.current then
-              -- vim.api.nvim_buf_delete()
-              vim.cmd.bdelete(matches.current.bufnr)
-            end
-            -- fixme: restarting the picker refreshes the items, but perhaps
-            -- there's a better way: removing deleted buffers from items
-            pick_open_buffers()
-          end
-        end,
-      },
+      delete_buffer = { char = "<C-d>", func = delete_buffers },
     },
   })
 end
-
-minipick.registry.open_buffers = pick_open_buffers
 
 -- deletes selected or marked plugins (<C-x> to mark)
 minipick.registry.delete_plugins = function()
