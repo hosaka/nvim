@@ -38,7 +38,22 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup("no_auto_comment"),
   callback = function()
-    vim.opt_local.formatoptions:remove({ "c", "o" })
+    vim.opt_local.formatoptions:remove("c")
+    vim.opt_local.formatoptions:remove("o")
+  end,
+})
+
+-- same height for every quickfix and location list window, whichever command or plugin opens it
+-- note: `:copen` defaults to 10 lines, but quicker sizes the window to the number of items
+local list_height = 10
+vim.api.nvim_create_autocmd("BufWinEnter", {
+  group = augroup("list_height"),
+  callback = function(event)
+    -- the list window is the current one while it is being opened
+    if vim.bo[event.buf].buftype == "quickfix" and vim.api.nvim_get_current_buf() == event.buf then
+      -- keep the bottom edge, take the space from the window above
+      vim.api.nvim_win_resize(0, -1, list_height, { anchor = "bottom" })
+    end
   end,
 })
 

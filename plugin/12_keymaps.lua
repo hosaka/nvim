@@ -144,22 +144,13 @@ end
 
 -- toggles the quickfix or location list, with quicker if available
 local explore_list = function(loclist)
-  -- height of the quickfix and location list windows
-  -- note: without a fixed height quicker sizes the window to the number of items
-  local list_height = 10
-
   local has_quicker, quicker = pcall(require, "quicker")
   if has_quicker then
-    quicker.toggle({ loclist = loclist, height = list_height })
+    quicker.toggle({ loclist = loclist })
     return
   end
-  local prefix = loclist and "l" or "c"
   local winid = loclist and vim.fn.getloclist(0, { winid = 0 }).winid or vim.fn.getqflist({ winid = 0 }).winid
-  if winid ~= 0 then
-    vim.cmd[prefix .. "close"]()
-    return
-  end
-  local ok, err = pcall(vim.cmd[prefix .. "open"], { count = list_height })
+  local ok, err = pcall(vim.cmd[(loclist and "l" or "c") .. (winid ~= 0 and "close" or "open")])
   if not ok then
     vim.notify(err, vim.log.levels.ERROR)
   end
