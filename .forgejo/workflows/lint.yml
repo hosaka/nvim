@@ -7,22 +7,36 @@ on:
   pull_request:
     types: [opened, reopened, synchronize]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   lint:
     name: Lint
-    runs-on: docker
+    runs-on: linux-amd64
+    timeout-minutes: 10
+    container:
+      image: docker.io/library/node:24-bookworm@sha256:cc20f01f0ea153efb1ec65804424f45637920784bba93874171d228c386fcb5f
+    env:
+      MISE_ENV: ci
+      MISE_ENABLE_TOOLS: prek,jactionlint,stylua
 
     steps:
-      - uses: https://code.forgejo.org/actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - name: Checkout repository
+        uses: https://code.forgejo.org/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
-      - uses: https://github.com/jdx/mise-action@1648a7812b9aeae629881980618f079932869151 # v4
+      - name: Install tools
+        uses: https://github.com/jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        with:
+          cache_key_prefix: mise-v1-lint
         env:
           MISE_GITHUB_TOKEN: ${{ secrets.MISE_TOKEN }}
 
       - name: Run prek checks
         run: |
-          prek \
+          prek --show-diff-on-failure \
             --from-ref ${{ github.event.pull_request.base.sha || github.event.before }} \
             --to-ref ${{ github.event.pull_request.head.sha || github.event.after }}

@@ -5,17 +5,28 @@ PROJECT_NAME = "{{ config_root | basename }}"
 [tools]
 marksman = "latest"
 prek = "latest"
-
-[tasks.info]
-description = "Print project information"
-run = '''
-echo "PROJECT_NAME: $PROJECT_NAME"
-'''
+jactionlint = "latest"
 
 [tasks.prep]
 description = "Prepare development environment"
-depends_post = ["info"]
 run = '''
 prek install
 git config remote.origin.prune true
+'''
+
+[tasks.test]
+description = "Run tests/test_*.lua, with this config installed in an empty home as the README does"
+run = '''
+tmp="${TMPDIR:-/tmp}"
+rm -rf "$tmp"/hosaka-nvim-test.* 2>/dev/null || true
+home=$(mktemp -d "$tmp/hosaka-nvim-test.XXXXXX")
+mkdir -p "$home/.config/hosaka"
+ln -s "$PWD" "$home/.config/hosaka/nvim"
+export HOME="$home" NVIM_APPNAME=hosaka/nvim/
+unset XDG_CONFIG_HOME XDG_DATA_HOME XDG_STATE_HOME XDG_CACHE_HOME
+
+# the first start installs the plugins, mini.test with them
+nvim --headless +qa </dev/null
+echo
+nvim --headless --clean -u tests/init.lua
 '''

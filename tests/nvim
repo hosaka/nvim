@@ -1,0 +1,7 @@
+#!/bin/sh
+# Neovim for mini.test's child without the `--clean` it adds, which skips this config
+for arg; do
+  shift
+  [ "$arg" = --clean ] || set -- "$@" "$arg"
+done
+exec nvim "$@"

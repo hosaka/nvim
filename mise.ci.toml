@@ -1,0 +1,6 @@
+# Tools only CI installs, locally they are not strictly required
+# Each job enables the ones it needs with MISE_ENABLE_TOOLS, see .forgejo/workflows/
+[tools]
+stylua = "2.5.2"
+neovim = "0.13"
+tree-sitter = "latest"

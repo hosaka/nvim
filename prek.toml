@@ -1,12 +1,25 @@
 [[repos]]
 repo = "builtin"
 hooks = [
+  { id = "check-yaml" },
   { id = "check-toml" },
   { id = "check-json" },
   { id = "trailing-whitespace" },
 ]
 
 [[repos]]
-repo = "https://github.com/JohnnyMorganz/StyLua"
-rev = "v2.4.1"
-hooks = [{ id = "stylua-github", files = '\.lua$' }]
+repo = "local"
+
+[[repos.hooks]]
+id = "jactionlint"
+name = "check ci actions"
+language = "system"
+entry = "jactionlint -c .forgejo/jactionlint.yaml"
+files = '^\.forgejo/workflows/.+\.ya?ml$'
+
+[[repos.hooks]]
+id = "stylua"
+name = "format lua"
+language = "system"
+entry = "stylua --respect-ignores"
+types = ["lua"]
