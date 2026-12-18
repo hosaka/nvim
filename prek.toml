@@ -11,10 +11,10 @@ hooks = [
 repo = "local"
 
 [[repos.hooks]]
-id = "jactionlint"
+id = "arbitre"
 name = "check ci actions"
 language = "system"
-entry = "jactionlint -c .forgejo/jactionlint.yaml"
+entry = "arbitre -c .forgejo/arbitre.yaml"
 files = '^\.forgejo/workflows/.+\.ya?ml$'
 
 [[repos.hooks]]

@@ -2,10 +2,14 @@
 # Use the project name derived from the current directory
 PROJECT_NAME = "{{ config_root | basename }}"
 
+[tool_alias]
+# jactionlint since v3, not in the mise registry yet
+arbitre = "github:jdx/arbitre"
+
 [tools]
-marksman = "latest"
-prek = "latest"
-jactionlint = "latest"
+marksman = "2026-02-08"
+prek = "0.6.1"
+arbitre = "3.0.0"
 
 [tasks.prep]
 description = "Prepare development environment"

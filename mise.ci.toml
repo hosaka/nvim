@@ -1,6 +1,10 @@
 # Tools only CI installs, locally they are not strictly required
 # Each job enables the ones it needs with MISE_ENABLE_TOOLS, see .forgejo/workflows/
+[tool_alias]
+# the registry's default backend records no checksum, which locked installs need
+neovim = "aqua:neovim/neovim"
+
 [tools]
 stylua = "2.5.2"
-neovim = "0.13"
-tree-sitter = "latest"
+neovim = "0.13.0"
+tree-sitter = "0.27.3"
