@@ -2,7 +2,7 @@
 
 <a href="https://dotfyle.com/hosaka/nvim"><img src="https://dotfyle.com/hosaka/nvim/badges/plugins?style=flat" /></a>
 <a href="https://dotfyle.com/hosaka/nvim"><img src="https://dotfyle.com/hosaka/nvim/badges/leaderkey?style=flat" /></a>
-<a href="https://dotfyle.com/hosaka/nvim"><img src="https://dotfyle.com/hosaka/nvim/badges/plugin-manager?style=flat" /></a>
+<a href="https://dotfyle.com/hosaka/nvim"><img src="https://img.shields.io/badge/vim.pack-22c55e?logo=neovim&label=plugin%20manager&labelColor=1e40af&style=flat" /></a>
 
 ## Install
 
