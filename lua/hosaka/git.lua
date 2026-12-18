@@ -66,17 +66,26 @@ function H.notify(msg, level)
   vim.notify(string.format("(hosaka.git) %s", msg), level)
 end
 
---- Maps `q` and `<CR>` in every mini.git window and renders the blame, log and line history
 ---@param config? hosaka.git.Config
 function HosakaGit.setup(config)
   HosakaGit.config = vim.tbl_deep_extend("force", vim.deepcopy(H.default_config), config or {})
 
+  -- `q` closes, `<CR>` shows what's under the cursor
   local group = require("hosaka").augroup("git")
   vim.api.nvim_create_autocmd("BufWinEnter", {
     group = group,
     pattern = "minigit://*",
     callback = function(event)
       H.map_window(event.buf)
+    end,
+  })
+
+  -- Maps `q` and `<CR>` in every mini.git window, `q` in Git's editor
+  vim.api.nvim_create_autocmd("FileType", {
+    group = group,
+    pattern = { "gitcommit", "gitrebase" },
+    callback = function(event)
+      vim.keymap.set("n", "q", H.abort_edit, { buf = event.buf, desc = "Abort" })
     end,
   })
   vim.api.nvim_create_autocmd("User", {
@@ -102,13 +111,41 @@ function HosakaGit.blame()
     return H.notify("Nothing to blame in this buffer", vim.log.levels.WARN)
   end
   -- blame the buffer text, so unsaved edits stay aligned
-  local contents = vim.fn.tempname()
-  vim.fn.writefile(vim.api.nvim_buf_get_lines(0, 0, -1, false), contents)
   vim.cmd({
     cmd = "Git",
-    args = { "blame", "--line-porcelain", "--contents", H.escape(contents), "--", H.escape(path) },
+    args = { "blame", "--line-porcelain", "--contents", H.escape(H.buffer_contents()), "--", H.escape(path) },
     mods = { split = "aboveleft", vertical = true },
   })
+end
+
+--- Shows the commit of the line at the cursor in a popup
+function HosakaGit.blame_line()
+  local path = vim.api.nvim_buf_get_name(0)
+  if vim.bo.buftype ~= "" or path == "" then
+    return H.notify("Nothing to blame in this buffer", vim.log.levels.WARN)
+  end
+  local contents, line, cwd = H.buffer_contents(), vim.fn.line("."), vim.fs.dirname(path)
+  local blame = { "git", "-C", cwd, "blame", "--line-porcelain", "-L", line .. "," .. line, "--contents", contents }
+  local result = vim.system(vim.list_extend(blame, { "--", path }), { text = true }):wait()
+  os.remove(contents)
+  if result.code ~= 0 then
+    return H.notify(vim.trim(result.stderr), vim.log.levels.WARN)
+  end
+  local entry = H.parse_blame(result.stdout)[1]
+  if entry.sha:match("^0+$") then
+    return H.notify("Not committed yet")
+  end
+
+  local message = vim
+    .system({ "git", "-C", cwd, "show", "--no-patch", "--format=%B", entry.sha }, { text = true })
+    :wait()
+  local rows = { H.commit_chunks(entry.sha, entry.author, entry["author-time"], H.author_width({ entry })) }
+  for _, text in ipairs(vim.split(vim.trim(message.stdout), "\n")) do
+    rows[#rows + 1] = { { text } }
+  end
+  local buf =
+    vim.lsp.util.open_floating_preview(vim.tbl_map(H.row_text, rows), "", { focus_id = "hosaka_git_blame_line" })
+  H.set_rows(buf, rows)
 end
 
 --- The log in the blame style, one line per commit. `<CR>` shows the commit.
@@ -143,6 +180,18 @@ function HosakaGit.line_history()
     cmd = "Git",
     args = { "-C", H.escape(range.root), "log", H.escape(H.log_format), H.escape(line_range), range.commit },
   })
+end
+
+--- Commits the staged changes, with the diff of them below the message.
+---@param amend? boolean add them to the last commit instead, keeping its message
+function HosakaGit.commit(amend)
+  -- `git diff --quiet` exits with 1 when there are differences
+  local data = MiniGit.get_buf_data(0)
+  local cwd = data and data.root or vim.fn.getcwd()
+  if vim.system({ "git", "-C", cwd, "diff", "--cached", "--quiet" }):wait().code == 0 then
+    return H.notify("Nothing is staged", vim.log.levels.WARN)
+  end
+  vim.cmd(amend and "Git commit --amend --no-edit" or "Git commit --verbose")
 end
 
 --- Shows the reference text of the current buffer in a split, in diff mode.
@@ -186,7 +235,6 @@ function HosakaGit.diff_split()
   })
 end
 
--- `q` closes, `<CR>` shows what's under the cursor
 H.map_window = function(buf)
   if vim.b[buf].hosaka_git_mapped then
     return
@@ -194,6 +242,13 @@ H.map_window = function(buf)
   vim.b[buf].hosaka_git_mapped = true
   vim.keymap.set("n", "q", "<cmd>close<cr>", { buf = buf, desc = "Close" })
   vim.keymap.set("n", "<CR>", H.show_at_cursor, { buf = buf, desc = "Show at cursor" })
+end
+
+-- In Git editor `:wq` goes ahead and `q` aborts. Closing the editor isn't enough:
+-- Git reads what was saved, and `--amend` starts with a message. An empty file aborts.
+H.abort_edit = function()
+  vim.api.nvim_buf_set_lines(0, 0, -1, false, {})
+  vim.cmd("silent write | quit")
 end
 
 H.show_at_cursor = function()
@@ -319,6 +374,18 @@ end
 ---@param targets table<integer, hosaka.git.Target> by row, none for uncommitted lines
 H.render = function(data, rows, targets)
   local buf, cwd = vim.api.nvim_win_get_buf(data.win_stdout), H.cwd(data)
+  H.set_rows(buf, rows)
+  vim.b[buf].miniindentscope_disable = true
+  vim.keymap.set("n", "<CR>", function()
+    local target = targets[vim.fn.line(".")]
+    if target == nil then
+      return H.notify("Not committed yet")
+    end
+    H.show_commit(cwd, target)
+  end, { buf = buf, desc = "Show commit" })
+end
+
+H.set_rows = function(buf, rows)
   vim.bo[buf].modifiable = true
   vim.api.nvim_buf_set_lines(buf, 0, -1, false, vim.tbl_map(H.row_text, rows))
   vim.bo[buf].modifiable = false
@@ -331,14 +398,6 @@ H.render = function(data, rows, targets)
       col = col + #chunk[1]
     end
   end
-  vim.b[buf].miniindentscope_disable = true
-  vim.keymap.set("n", "<CR>", function()
-    local target = targets[vim.fn.line(".")]
-    if target == nil then
-      return H.notify("Not committed yet")
-    end
-    H.show_commit(cwd, target)
-  end, { buf = buf, desc = "Show commit" })
 end
 
 -- One entry per commit of a `git log` with `H.log_format`: `-L` adds the changed lines, `--name-only` the path
@@ -438,8 +497,8 @@ H.render_blame = function(data)
   end
   local author_width = H.author_width(entries)
   -- a block per commit: hash, author and date on its first line, the whole summary on the second,
-  -- or after the date in a block of one line. Scroll right to read a long one.
-  local rows, i, header_width = {}, 1, 0
+  -- or on a virtual line below it in a block of one line. Scroll right to read a long one.
+  local rows, virtual, i, header_width = {}, {}, 1, 0
   while i <= #entries do
     local entry, n = entries[i], 1
     while entries[i + n] and entries[i + n].sha == entry.sha do
@@ -452,7 +511,7 @@ H.render_blame = function(data)
         vim.list_extend(row, H.commit_chunks(entry.sha, entry.author, entry["author-time"], author_width))
         header_width = math.max(header_width, vim.fn.strdisplaywidth(H.row_text(row)))
         if n == 1 and summary then
-          vim.list_extend(row, { { " " }, { summary, "Comment" } })
+          virtual[#rows + 1] = summary
         end
       elseif k == 2 and summary then
         table.insert(row, { summary, "Comment" })
@@ -463,7 +522,13 @@ H.render_blame = function(data)
   end
 
   H.render(data, rows, targets)
-  vim.bo[vim.api.nvim_win_get_buf(win)].filetype = "minigit-blame"
+  local buf, buf_src = vim.api.nvim_win_get_buf(win), vim.api.nvim_win_get_buf(win_src)
+  for row, summary in pairs(virtual) do
+    local virt_lines = { { { "  " .. summary, "Comment" } } }
+    vim.api.nvim_buf_set_extmark(buf, H.ns, row - 1, 0, { virt_lines = virt_lines, virt_lines_overflow = "scroll" })
+    vim.api.nvim_buf_set_extmark(buf_src, H.ns, row - 1, 0, { virt_lines = { { { "" } } } })
+  end
+  vim.bo[buf].filetype = "minigit-blame"
 
   -- local values only (`:setlocal`), so the windows opened from the blame get the usual options
   local wo = vim.wo[win][0]
@@ -492,6 +557,7 @@ H.bind_blame = function(win, win_src)
   local group = vim.api.nvim_create_augroup("hosaka_git_blame_" .. win, { clear = true })
   local close = function()
     pcall(vim.api.nvim_del_augroup_by_id, group)
+    pcall(vim.api.nvim_buf_clear_namespace, buf_src, H.ns, 0, -1)
     if vim.api.nvim_win_is_valid(win_src) then
       vim.wo[win_src][0].scrollbind, vim.w[win_src].blame_win = false, nil
     end
@@ -526,6 +592,12 @@ H.bind_blame = function(win, win_src)
       end
     end,
   })
+end
+
+H.buffer_contents = function()
+  local path = vim.fn.tempname()
+  vim.fn.writefile(vim.api.nvim_buf_get_lines(0, 0, -1, false), path)
+  return path
 end
 
 -- `:Git` expands `%` and `#` in its arguments like `:edit` does

@@ -259,7 +259,11 @@ later(function()
 end)
 
 later(function()
-  require("mini.git").setup()
+  require("mini.git").setup({
+    command = {
+      split = "vertical",
+    },
+  })
   require("hosaka.git").setup()
 end)
 

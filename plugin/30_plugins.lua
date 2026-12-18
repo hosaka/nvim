@@ -149,11 +149,6 @@ later(function()
 end)
 
 later(function()
-  add({ gh("sindrets/diffview.nvim") })
-  source("config/diffview.lua")
-end)
-
-later(function()
   add({ gh("akinsho/toggleterm.nvim") })
   source("config/toggleterm.lua")
 end)
