@@ -6,7 +6,7 @@
 
 ## Install
 
-> Install requires Neovim 0.12. Always review the code before installing a configuration.
+> Install requires Neovim 0.13. Always review the code before installing a configuration.
 
 Clone the repository and install the plugins:
 
@@ -41,18 +41,6 @@ NVIM_APPNAME=hosaka/nvim/ nvim
 Plugins are managed using Neovim [built-in package manager](https://neovim.io/doc/user/pack) and loaded using async helpers from `mini.misc`.
 
 I have previously used [mini.deps](https://github.com/nvim-mini/mini.nvim/blob/main/readmes/mini-deps.md) as a package manager and it was a pleasure to work with, especially the plugin update/clean functions.
-
-## Todo
-
-### Editor
-
-- [x] Keep quickfix in focus when navigating items, until closed with `q`
-- [x] Try setting up [nvim-dap](https://github.com/mfussenegger/nvim-dap) for some LSPs
-- [x] Replace tokyonight colorscheme with a generated one
-
-### Repo
-
-- [x] Setup [pre-commit](https://pre-commit.com/) hooks
 
 ## Mirrors
 This repository is hosted on [Forgejo](https://code.hosaka.cc/hosaka/nvim) which mirrors to the following git forges:
