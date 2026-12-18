@@ -214,18 +214,16 @@ mapl("fs", [[<cmd>Pick lsp scope="workspace_symbol"<cr>]], { desc = "Symbol work
 mapl("fS", [[<cmd>Pick lsp scope="document_symbol_live"<cr>]], { desc = "Symbol buffer (LSP)" })
 
 -- g is for git
-local git_log_cmd = [[Git log --pretty=format:\%h\ \%as\ |\ \%s --topo-order]]
+-- also see `lua/hosaka/git.lua`
 mapl("gg", [[<cmd>lua Hosaka.toggle_lazygit()<cr>]], { desc = "Lazygit" })
-mapl("gd", [[<cmd>DiffviewOpen<cr>]], { desc = "Diffview" })
-mapl("gl", "<cmd>" .. git_log_cmd .. "<cr>", { desc = "Log" })
-mapl("gL", "<cmd>" .. git_log_cmd .. " --follow -- %<cr>", { desc = "Log buffer" })
+mapl("gb", [[<cmd>lua Hosaka.git.blame()<cr>]], { desc = "Blame buffer" })
+mapl("gd", [[<cmd>lua Hosaka.git.diff_split()<cr>]], { desc = "Diff buffer" })
+mapl("gl", [[<cmd>lua Hosaka.git.log()<cr>]], { desc = "Log" })
+mapl("gL", [[<cmd>lua Hosaka.git.log(vim.api.nvim_buf_get_name(0))<cr>]], { desc = "Log buffer" })
+mapl("gs", [[<cmd>lua Hosaka.git.line_history()<cr>]], { mode = { "n", "x" }, desc = "Line history" })
 mapl("gc", [[<cmd>Git commit<cr>]], { desc = "Commit" })
 mapl("gC", [[<cmd>Git commit --amend<cr>]], { desc = "Commit amend" })
 mapl("go", [[<cmd>lua MiniDiff.toggle_overlay()<cr>]], { desc = "Overlay diff" })
--- also see `config/mini.diff.lua`
-mapl("gD", [[<cmd>lua Hosaka.diff_split()<cr>]], { desc = "Diff buffer (split)" })
-mapl("gs", [[<cmd>lua MiniGit.show_at_cursor()<cr>]], { desc = "Show at cursor" })
-mapl("gs", [[<cmd>lua MiniGit.show_at_cursor()<cr>]], { mode = "x", desc = "Show at selection" })
 mapl("gQ", function()
   vim.fn.setqflist(require("mini.diff").export("qf", { scope = "current" }))
   require("quicker").open()

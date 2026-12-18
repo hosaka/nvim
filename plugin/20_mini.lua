@@ -246,7 +246,11 @@ later(function()
 end)
 
 later(function()
-  source("config/mini.diff.lua")
+  require("mini.diff").setup({
+    view = {
+      style = "sign",
+    },
+  })
 end)
 
 later(function()
@@ -256,6 +260,7 @@ end)
 
 later(function()
   require("mini.git").setup()
+  require("hosaka.git").setup()
 end)
 
 later(function()

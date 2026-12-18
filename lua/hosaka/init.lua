@@ -3,7 +3,7 @@
 ---@field keymap hosaka.keymap
 ---@field toggle hosaka.toggle
 ---@field lsp hosaka.lsp
----@field diff_split fun() diff the current buffer against its mini.diff reference, see `config/mini.diff.lua`
+---@field git hosaka.git
 ---@field toggle_lazygit fun() toggle the lazygit float, see `config/toggleterm.lua`
 ---@field toggle_python fun() toggle the Python REPL, see `config/toggleterm.lua`
 ---@field toggle_node fun() toggle the Node REPL, see `config/toggleterm.lua`
